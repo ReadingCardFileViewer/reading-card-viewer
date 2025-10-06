@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Card Files Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .battalion-section {
+            margin-bottom: 40px;
+        }
+        .battalion-section h2 {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .file-list {
+            max-height: 400px; /* Adjust height as needed for scrolling */
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #e0e0e0;
+        }
+        .upload-form {
+            margin-top: 20px;
+        }
+        .view-link {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .view-link:hover {
+            text-decoration: underline;
+        }
+        .drop-zone {
+            border: 2px dashed #bbb;
+            border-radius: 5px;
+            padding: 25px;
+            text-align: center;
+            color: #bbb;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .drop-zone.drag-over {
+            border-color: #000;
+            background-color: #eee;
+            color: #000;
+        }
+
+        /* Mobile responsive styles */
+        @media screen and (max-width: 600px) {
+            .file-list {
+                overflow-x: hidden;
+            }
+            table {
+                border: 0;
+            }
+            table thead {
+                display: none;
+            }
+            table tr {
+                margin-bottom: 10px;
+                display: block;
+                border-bottom: 2px solid #ddd;
+            }
+            table td {
+                display: block;
+                text-align: right;
+                font-size: 13px;
+                border-bottom: 1px dotted #ccc;
+            }
+            table td:last-child {
+                border-bottom: 0;
+            }
+            table td:before {
+                content: attr(data-label);
+                float: left;
+                text-transform: uppercase;
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Reading Card Files Viewer</h1>
+
+    <!-- Section for 11th BN - UH-60M -->
+    <div class="battalion-section">
+        <h2>11th BN - UH-60M</h2>
+        <div class="file-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Size</th>
+                        <th>Upload Date</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody id="uh60m-files">
+                    <!-- Files will be dynamically added here via JS or backend -->
+                </tbody>
+            </table>
+        </div>
+        <div class="upload-form">
+            <h3>Upload New File(s)</h3>
+            <div id="drop-uh60m" class="drop-zone">Drag and drop files here</div>
+            <form id="upload-uh60m" enctype="multipart/form-data">
+                <input type="file" name="file" multiple>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Section for 12th BN - AH-64E -->
+    <div class="battalion-section">
+        <h2>12th BN - AH-64E</h2>
+        <div class="file-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Size</th>
+                        <th>Upload Date</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody id="ah64e-files">
+                    <!-- Files will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+        <div class="upload-form">
+            <h3>Upload New File(s)</h3>
+            <div id="drop-ah64e" class="drop-zone">Drag and drop files here</div>
+            <form id="upload-ah64e" enctype="multipart/form-data">
+                <input type="file" name="file" multiple>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Section for 1st ARC BN - AH-6I -->
+    <div class="battalion-section">
+        <h2>1st ARC BN - AH-6I</h2>
+        <div class="file-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Size</th>
+                        <th>Upload Date</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody id="ah6i-files">
+                    <!-- Files will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+        <div class="upload-form">
+            <h3>Upload New File(s)</h3>
+            <div id="drop-ah6i" class="drop-zone">Drag and drop files here</div>
+            <form id="upload-ah6i" enctype="multipart/form-data">
+                <input type="file" name="file" multiple>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // This is a frontend-only simulation. In a real app, you'd use a backend (e.g., Node.js, Python Flask/Django) for file handling, storage, and database for metadata.
+        // For demo purposes, we'll use localStorage to simulate file lists. Replace with API calls.
+
+        const sections = {
+            'uh60m': { id: 'uh60m-files', airframe: 'uh60m', dropId: 'drop-uh60m', uploadId: 'upload-uh60m' },
+            'ah64e': { id: 'ah64e-files', airframe: 'ah64e', dropId: 'drop-ah64e', uploadId: 'upload-ah64e' },
+            'ah6i': { id: 'ah6i-files', airframe: 'ah6i', dropId: 'drop-ah6i', uploadId: 'upload-ah6i' }
+        };
+
+        // Load files from localStorage on page load
+        window.addEventListener('load', () => {
+            Object.keys(sections).forEach(key => {
+                const files = JSON.parse(localStorage.getItem(`files_${key}`)) || [];
+                files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); // Numerical order by name
+                renderFiles(key, files);
+            });
+        });
+
+        // Function to render files in table
+        function renderFiles(sectionKey, files) {
+            const tbody = document.getElementById(sections[sectionKey].id);
+            tbody.innerHTML = '';
+            files.forEach(file => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td data-label="File Name">${file.name}</td>
+                    <td data-label="Size">${file.size}</td>
+                    <td data-label="Upload Date">${file.date}</td>
+                    <td data-label="View"><a href="${file.url}" class="view-link" target="_blank">View</a></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to process and upload a single file
+        function processFile(file, sectionKey) {
+            const fileData = {
+                name: file.name,
+                size: `${(file.size / 1024 / 1024).toFixed(2)} MB`,
+                date: new Date().toISOString().split('T')[0],
+                url: URL.createObjectURL(file) // Simulate URL for view
+            };
+            let files = JSON.parse(localStorage.getItem(`files_${sectionKey}`)) || [];
+            files.push(fileData);
+            files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+            localStorage.setItem(`files_${sectionKey}`, JSON.stringify(files));
+            renderFiles(sectionKey, files);
+            alert(`File "${file.name}" uploaded successfully!`);
+        }
+
+        // Set up event listeners for each section
+        Object.keys(sections).forEach(key => {
+            // Form submit for file input
+            const form = document.getElementById(sections[key].uploadId);
+            const fileInput = form.querySelector('input[type="file"]');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (fileInput.files.length > 0) {
+                    for (let file of fileInput.files) {
+                        processFile(file, key);
+                    }
+                    fileInput.value = ''; // Reset input
+                }
+            });
+
+            // Drag and drop
+            const dropZone = document.getElementById(sections[key].dropId);
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+            dropZone.addEventListener('dragleave', (e) => {
+                dropZone.classList.remove('drag-over');
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                if (e.dataTransfer.files.length > 0) {
+                    for (let file of e.dataTransfer.files) {
+                        processFile(file, key);
+                    }
+                }
+            });
+        });
+    </script>
+
+    <p><strong>Note:</strong> This is a frontend-only demo using localStorage and object URLs for simulation. For a production version, integrate with a backend server (e.g., using Node.js/Express, Python Flask, or similar) to handle actual file uploads, storage (e.g., AWS S3, local server), database for metadata (e.g., MongoDB, SQL), authentication for crew members, and proper security. Files are sorted numerically by name. Scrolling is enabled when the list exceeds the max-height. Tables are mobile-responsive. Now supports multiple file uploads via drag-and-drop or file selection.</p>
+</body>
+</html>
